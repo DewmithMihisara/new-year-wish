@@ -12,7 +12,7 @@ window.WISH = {
   year: "2027",
 
   // true = wait for midnight, false = open straight away (for testing)
-  countdown: false,
+  countdown: true,
 
   // When the surprise opens (uses the time on her phone)
   unlockAt: "2027-01-01T00:00:00",
