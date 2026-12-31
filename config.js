@@ -7,7 +7,7 @@ window.WISH = {
 
   // Your name, shown at the end of the letter.
   // If you leave it empty, the letter ends with "Forever yours".
-  signature: "",
+  signature: "Mihi",
 
   year: "2027",
 
