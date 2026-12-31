@@ -124,7 +124,7 @@
   /* ---------- Reasons ---------- */
   function showReasons(alive) {
     const n = cfg.reasons.length, box = $("stars"), field = box.parentElement, found = new Set();
-    box.innerHTML = ""; field.classList.remove("whole"); $("reason").textContent = "Touch the stars"; $("reason").classList.remove("in");
+    box.innerHTML = ""; field.classList.remove("whole"); $("reason").textContent = "Touch all the stars"; $("reason").classList.remove("in");
     const heart = (t) => [50 + Sky.heartX(t) * 44, 46 + Sky.heartY(t) * 44];
     $("heartline").setAttribute("d", "M" + Array.from({ length: 81 }, (_, i) => heart((i / 80) * Math.PI * 2).map((v) => v.toFixed(2)).join(" ")).join("L") + "Z");
     cfg.reasons.forEach((text, i) => {
@@ -141,11 +141,13 @@
       };
       box.append(b);
     });
+    if (!n) document.querySelector("#reasons .btn").classList.add("show");
     async function join() {
       await wait(1.6); if (!alive()) return;
       field.classList.add("whole");
       [...box.children].forEach((b, i) => { const [x, y] = heart(((i + .5) / n) * Math.PI * 2); b.style.left = x + "%"; b.style.top = y + "%"; });
       await wait(3); if (!alive()) return;
+      document.querySelector("#reasons .btn").classList.add("show");
       Sound.chime(12); Sky.rocket(Sky.W * .2, Sky.H * .2, "heart"); Sky.rocket(Sky.W * .8, Sky.H * .2, "heart");
     }
   }
