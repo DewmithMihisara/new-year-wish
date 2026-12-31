@@ -201,7 +201,7 @@
 
   /* ---------- Start ---------- */
   const preview = new URLSearchParams(location.search).has("preview");
-  if (preview || tick()) go("gift");
+  if (preview || cfg.countdown === false || tick()) go("gift");
   else {
     go("countdown");
     const timer = setInterval(() => {
