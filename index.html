@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something for you 💜</title>
+<meta name="description" content="A little surprise is waiting.">
+<meta property="og:title" content="Something for you 💜">
+<meta property="og:description" content="A little surprise is waiting.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#150b38">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+<link rel="preload" href="fonts/dancing-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"><i class="aurora a1"></i><i class="aurora a2"></i><i class="moon"></i></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- Shared colours for every unicorn -->
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="uCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3d6ff"/></linearGradient>
+    <linearGradient id="uHorn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffb648"/><stop offset="1" stop-color="#fff3b8"/></linearGradient>
+    <linearGradient id="uPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fd2"/><stop offset="1" stop-color="#ff6fb1"/></linearGradient>
+    <linearGradient id="uLilac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a2ff"/><stop offset="1" stop-color="#9a6bff"/></linearGradient>
+    <linearGradient id="uBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be7ff"/><stop offset="1" stop-color="#62b8ff"/></linearGradient>
+    <linearGradient id="uGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#ffc05c"/></linearGradient>
+  </defs>
+</svg>
+
+<main>
+  <section class="scene" id="countdown" aria-label="Countdown">
+    <div class="sleeper"><div class="uni sleep"></div>
+      <svg class="cloud" viewBox="0 0 400 130" aria-hidden="true"><path d="M60 122a42 42 0 0 1-6-83 52 52 0 0 1 88-14 60 60 0 0 1 104-2 54 54 0 0 1 92 16 42 42 0 0 1 4 83z" fill="#cdbdf7"/><path d="M66 122a36 36 0 0 1 0-70 46 46 0 0 1 80-9 54 54 0 0 1 94 0 48 48 0 0 1 84 12 34 34 0 0 1 8 67z" fill="#f3ecff"/></svg>
+      <span class="z z1">z</span><span class="z z2">z</span><span class="z z3">z</span>
+    </div>
+    <h1 class="script">Shhh… a surprise is sleeping</h1>
+    <div class="timer" role="timer">
+      <div class="days"><b data-t="d">0</b><small>days</small></div>
+      <div><b data-t="h">00</b><small>hours</small></div>
+      <div><b data-t="m">00</b><small>minutes</small></div>
+      <div><b data-t="s">00</b><small>seconds</small></div>
+    </div>
+    <p>It wakes up at midnight, just for you.</p>
+  </section>
+
+  <section class="scene" id="gift" aria-label="Your gift">
+    <h1 class="script">For <span data-nick></span></h1>
+    <button class="box" id="open" aria-label="Open your gift">
+      <span class="rays"></span>
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a06bff"/><stop offset="1" stop-color="#6a35d8"/></linearGradient></defs>
+        <rect x="35" y="100" width="150" height="104" rx="10" fill="url(#g1)"/>
+        <rect x="97" y="100" width="26" height="104" fill="#ff8cc6"/>
+        <g class="lid"><rect x="24" y="72" width="172" height="36" rx="9" fill="#b98cff"/><rect x="97" y="72" width="26" height="36" fill="#ffb0d9"/>
+          <path d="M110 72C70 66 52 24 78 20c22-3 32 30 32 52zM110 72c40-6 58-48 32-52-22-3-32 30-32 52z" fill="#ff8cc6"/><path d="M110 70C88 60 76 36 84 33c11-3 24 22 26 37zM110 70c22-10 34-34 26-37-11-3-24 22-26 37z" fill="#e85fa6"/><circle cx="110" cy="70" r="11" fill="#ffc9e6"/></g>
+      </svg>
+    </button>
+    <p class="pulse">Tap to open 💜</p>
+  </section>
+
+  <section class="scene" id="unicorn" aria-label="A unicorn gallops across the sky">
+    <p class="caption script">Look up, my love…</p>
+  </section>
+
+  <section class="scene" id="fireworks" aria-label="Fireworks">
+    <p class="sr" id="say" aria-live="polite"></p>
+    <button class="btn late" data-next="reasons">There's more for you</button>
+  </section>
+
+  <section class="scene" id="reasons" aria-label="Reasons I love you">
+    <h2 class="script">Reasons I love you</h2>
+    <div class="heartfield">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path id="heartline" pathLength="1"/></svg>
+      <div id="stars"></div>
+    </div>
+    <p class="reason" id="reason" aria-live="polite">Touch the stars</p>
+    <button class="btn" data-next="letter">Read my letter</button>
+  </section>
+
+  <section class="scene" id="letter" aria-label="Letter">
+    <article class="paper" id="paper" tabindex="0"></article>
+    <button class="btn late" data-next="finale">One last thing</button>
+  </section>
+
+  <section class="scene" id="finale" aria-label="Finale">
+    <h2 class="script">I love you, <span data-nick></span></h2>
+    <p>The whole sky is yours. Tap anywhere.</p>
+    <button class="btn" id="replay">Watch again</button>
+  </section>
+</main>
+
+<div class="uni runner" id="runner" aria-hidden="true"></div>
+<div id="minis" aria-hidden="true"></div>
+<button id="mute" aria-label="Mute sound" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/><path class="cross" d="M17 9.500l5 5M22 9.500l-5 5"/></svg>
+</button>
+
+<script src="config.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
